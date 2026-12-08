@@ -6,14 +6,13 @@ plugins {
     id "org.jlleitschuh.gradle.ktlint" version "12.2.0"
     id "com.diffplug.spotless" version "7.0.3"
     id "io.gitlab.arturbosch.detekt" version "1.23.8"
+    id 'org.jetbrains.kotlin.jvm'
 }
 
 def javaVersion = JavaVersion.VERSION_17
 def kotlinJvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.@Companion.fromTarget(javaVersion.toString())
 
 java {
-    sourceCompatibility = javaVersion
-    targetCompatibility = javaVersion
 }
 
 def ROBOT_MAIN_CLASS = "frc.robot.Main"
@@ -85,6 +84,7 @@ dependencies {
     testRuntimeOnly "org.junit.jupiter:junit-jupiter-engine"
     testImplementation("org.jetbrains.kotlinx:kotlinx-coroutines-test:1.10.1")
     implementation "org.jetbrains.kotlinx:kotlinx-coroutines-core:1.10.1"
+    implementation "org.jetbrains.kotlin:kotlin-stdlib-jdk8"
 }
 
 test{
@@ -117,6 +117,7 @@ tasks.withType(JavaCompile) {
 }
 
 kotlin {
+    jvmToolchain(8)
     compilerOptions {
         jvmTarget.set(kotlinJvmTarget)
         // https://kotlinlang.org/docs/gradle-configure-project.html#gradle-java-toolchains-support
@@ -151,4 +152,7 @@ spotless {
                         " */\n"
         )
     }
+}
+repositories {
+    mavenCentral()
 }
