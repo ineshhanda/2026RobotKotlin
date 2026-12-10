@@ -18,6 +18,7 @@ class RunIntakeCommand(
     override fun end(interrupted: Boolean) {
         intakeSubsystem.stop()
     }
+
     override fun isFinished(): Boolean {
         return false
     }
